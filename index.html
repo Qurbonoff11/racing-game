@@ -1,40 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Racing | Game</title>
   <link rel="stylesheet" href="./style/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css">
   <script defer src="./js/script.js"></script>
 </head>
 
 <body>
-  <main class="container">
-    <section class="game__section">
-      <h1 class="title">Racing Game</h1>
-      <div class="table">
-        <div class="screen" id="screen">
-          <div class="road" id="road">
-            <div class="road-border left-border"></div>
-            <div class="road-border right-border"></div>
-            <div class="road-center"></div>
-            <div class="lane-line lane-1"></div>
-            <div class="lane-line lane-2"></div>
-            <div class="lane-line lane-4"></div>
-            <div class="lane-line lane-5"></div>
-          </div>
-          <img src="./assets/img/car-main.png" onerror="this.onerror=null;this.src='./assets/img/car-main.svg'"
-            id="carEl" class="car car--main" alt="Mening mashinam">
-          <div class="overlay" id="overlay" aria-live="polite">Boshlash uchun Enter yoki kalitni bosing</div>
-        </div>
-        <div class="menu">
-          <div class="score">Score: <span id="score">0</span></div>
-          <div class="score">Rekord: <span id="best">0</span></div>
-          <button id="startBtn" class="start__button" aria-label="Start yoki pauza"><i class="ri-key-fill"></i></button>
-        </div>
-      </div>
+  <main class="stage" id="stage">
+    <div class="road" id="road"></div>
+    <img id="carEl" class="car" src="./assets/img/car-main.svg" alt="">
+    <header class="hud" id="hud">
+      <span><b data-t="score"></b> <span id="score">0</span></span>
+      <button id="pauseBtn" aria-label="Pause">❚❚</button>
+    </header>
+    <div class="pads" id="pads">
+      <button data-dir="-1" aria-label="Left">◀</button>
+      <button data-dir="1" aria-label="Right">▶</button>
+    </div>
+
+    <section class="panel" id="menu">
+      <h1>Racing<br><em>Game</em></h1>
+      <button data-act="play" data-t="play"></button>
+      <button data-go="records" data-t="records"></button>
+      <button data-go="settings" data-t="settings"></button>
+    </section>
+
+    <section class="panel" id="records" hidden>
+      <h2 data-t="records"></h2>
+      <ol id="list"></ol>
+      <button data-go="menu" data-t="back"></button>
+    </section>
+
+    <section class="panel" id="settings" hidden>
+      <h2 data-t="settings"></h2>
+      <label><span data-t="lang"></span>
+        <select id="lang">
+          <option value="uz">O‘zbekcha</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label><span data-t="level"></span>
+        <select id="level">
+          <option value="easy" data-t="easy"></option>
+          <option value="medium" data-t="medium"></option>
+          <option value="hard" data-t="hard"></option>
+        </select>
+      </label>
+      <label><span data-t="music"></span><input type="range" id="music" min="0" max="100"></label>
+      <label><span data-t="sfx"></span><input type="range" id="sfx" min="0" max="100"></label>
+      <button data-go="menu" data-t="back"></button>
+    </section>
+
+    <section class="panel" id="pause" hidden>
+      <h2 id="pauseTitle"></h2>
+      <p id="result"></p>
+      <button data-act="resume" id="resumeBtn" data-t="resume"></button>
+      <button data-act="play" data-t="restart"></button>
+      <button data-act="menu" data-t="menu"></button>
     </section>
   </main>
 </body>
