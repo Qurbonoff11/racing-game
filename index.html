@@ -4,61 +4,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- TITLE -->
   <title>Racing | Game</title>
-
-
-  <!-- CSS LINK -->
   <link rel="stylesheet" href="./style/style.css">
-
-  <!-- REMIX ICON -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css">
+  <script defer src="./js/script.js"></script>
 </head>
 
 <body>
-  <!-- MAIN -->
   <main class="container">
     <section class="game__section">
       <h1 class="title">Racing Game</h1>
       <div class="table">
-        <div class="screen">
-          <div class="road">
-            <!-- Chegaralar -->
-            <div id="roadBorderLeft" class="road-border left-border"></div>
-            <div id="roadBorderRight" class="road-border right-border"></div>
-
-            <!-- Markaziy chiziq -->
+        <div class="screen" id="screen">
+          <div class="road" id="road">
+            <div class="road-border left-border"></div>
+            <div class="road-border right-border"></div>
             <div class="road-center"></div>
-
-            <!-- Lane chiziqlari -->
             <div class="lane-line lane-1"></div>
             <div class="lane-line lane-2"></div>
             <div class="lane-line lane-4"></div>
             <div class="lane-line lane-5"></div>
           </div>
-          <div id="carCont">
-            <img src="./assets/img/car-main.png" id="carEl" class="car car--main"></img>
-          </div>
+          <img src="./assets/img/car-main.png" onerror="this.onerror=null;this.src='./assets/img/car-main.svg'"
+            id="carEl" class="car car--main" alt="Mening mashinam">
+          <div class="overlay" id="overlay" aria-live="polite">Boshlash uchun Enter yoki kalitni bosing</div>
         </div>
         <div class="menu">
-          <div class="score">
-            <div class="score__value">0</div>
-            <div class="score__label">Score:</div>
-          </div>
-          <div class="start">
-            <button id="startBtn" class="start__button">
-              <i class="ri-key-fill"></i>
-            </button>
-          </div>
+          <div class="score">Score: <span id="score">0</span></div>
+          <div class="score">Rekord: <span id="best">0</span></div>
+          <button id="startBtn" class="start__button" aria-label="Start yoki pauza"><i class="ri-key-fill"></i></button>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- JS LINK -->
-  <script type="module" src="./js/script.js"></script>
 </body>
 
 </html>

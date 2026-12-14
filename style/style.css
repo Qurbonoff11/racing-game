@@ -1,127 +1,90 @@
 @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600;800&display=swap");
-
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
   font-family: "Ubuntu", sans-serif;
 }
-
 body {
   background: #202020;
 }
-
-.container {
-  width: 100%;
-  height: 100vh;
-}
-
 .game__section {
-  height: 100%;
-  padding: 2rem;
+  min-height: 100vh;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
-
 .title {
   color: #5500ff;
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 6vw, 3rem);
   font-weight: 800;
   text-transform: uppercase;
-  text-shadow: 0 0 10px #5500ff90, 0 0 20px #5500ff80, 0 0 30px #5500ff70;
+  text-shadow:
+    0 0 10px #5500ff90,
+    0 0 30px #5500ff70;
   user-select: none;
 }
-
 .table {
-  width: 1200px;
-  height: 650px;
+  width: min(1200px, 100%);
   background: #333;
   border-radius: 1rem;
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-direction: column;
+  align-items: center;
   gap: 1rem;
   padding: 1rem;
 }
-
 .screen {
   width: 90%;
-  height: 470px;
+  height: min(470px, 62vh);
   background: #202020;
   border-radius: 1rem;
   box-shadow: 0 0 10px #00000090;
   position: relative;
   overflow: hidden;
+  touch-action: none;
+  user-select: none;
 }
-
 .road {
-  width: 100%;
-  height: 200%;
   position: absolute;
-  top: -100%;
   left: 0;
-  animation: moveRoad 2s linear infinite;
+  top: -80px;
+  width: 100%;
+  height: calc(100% + 80px);
 }
-
-@keyframes moveRoad {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(80px);
-  }
-}
-
-/* 🚦 Chegara chiziqlari */
-.road-border {
+.road-border,
+.road-center,
+.lane-line {
   position: absolute;
   top: 0;
-  width: 5px;
   height: 100%;
+  width: 5px;
   background: #ff0;
 }
-
 .left-border {
   left: 0;
 }
 .right-border {
   right: 0;
 }
-
-/* 🚦 Markazdagi uzluksiz chiziq */
 .road-center {
-  position: absolute;
-  top: 0;
   left: 50%;
-  width: 5px;
-  height: 100%;
-  background: #fff;
   transform: translateX(-50%);
+  background: #fff;
 }
-
-/* 🚦 Lane chiziqlari (uzilib turadigan) */
 .lane-line {
-  position: absolute;
-  top: 0;
   width: 3px;
-  height: 100%;
   background: repeating-linear-gradient(
     to bottom,
-    #fff,
-    #fff 40px,
-    transparent 40px,
-    transparent 80px
+    #fff 0 40px,
+    transparent 40px 80px
   );
-  animation: moveRoad 2s linear infinite;
 }
-
-/* 🚦 6 lane */
 .lane-1 {
-  left: calc(100% / 6 * 1);
+  left: calc(100% / 6);
 }
 .lane-2 {
   left: calc(100% / 6 * 2);
@@ -132,65 +95,101 @@ body {
 .lane-5 {
   left: calc(100% / 6 * 5);
 }
-
 .car {
+  position: absolute;
   width: 50px;
   height: 100px;
-  position: absolute;
+}
+.car--main {
   bottom: 10px;
-  left: 56%;
-  transition: all 0.5s ease;
+  margin-left: -25px;
+  transition: left 0.15s ease-out;
   z-index: 1;
 }
-
+.enemy {
+  top: 0;
+  margin-left: -25px;
+  border-radius: 16px 16px 10px 10px;
+  background: var(--color);
+  box-shadow: 0 4px 8px #0008;
+}
+.enemy::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 24px;
+  height: 52px;
+  border-radius: 8px;
+  background: linear-gradient(#bde 0 30%, #0003 30% 75%, #bde 75%);
+}
+.enemy::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 3px;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    #ffd 0 10px,
+    transparent 10px calc(100% - 10px),
+    #ffd calc(100% - 10px)
+  );
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre-line;
+  padding: 1rem;
+  background: #000a;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.overlay[hidden] {
+  display: none;
+}
 .menu {
   width: 90%;
-  height: 10%;
+  min-height: 65px;
   background: #202020;
   border-radius: 1rem;
-  box-shadow: 0 0 10px #00000090;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
+  gap: 1rem;
+  padding: 0.5rem 1.5rem;
 }
-
 .score {
-  color: #5500ff;
+  color: #8b4dff;
   font-weight: 600;
-  font-size: 1.5rem;
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 0.5rem;
+  font-size: clamp(1rem, 3vw, 1.5rem);
   user-select: none;
 }
-
 .start__button {
   background: #333;
-  color: #f3f3f3;
-  padding: 0.5rem 1rem;
-  font-weight: 600;
+  color: #fff;
+  padding: 0.6rem 1.1rem;
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  outline: none;
+  transition: 0.3s;
 }
-
-.start__button:hover {
-  color: #fff;
+.start__button:hover,
+.start__button:focus-visible,
+.start__button--active {
   background: #5500ff;
-  box-shadow: 0 0 10px #5500ff90, 0 0 20px #5500ff80, 0 0 30px #5500ff70;
-  text-shadow: 0 0 10px #ffffff90, 0 0 20px #ffffff80, 0 0 30px #ffffff70;
+  box-shadow:
+    0 0 10px #5500ff90,
+    0 0 30px #5500ff70;
 }
-
 .start__button:active {
   transform: scale(0.9);
-}
-
-.start__button--active{
-  color: #fff;
-  background: #5500ff;
-  box-shadow: 0 0 10px #5500ff90, 0 0 20px #5500ff80, 0 0 30px #5500ff70;
-  text-shadow: 0 0 10px #ffffff90, 0 0 20px #ffffff80, 0 0 30px #ffffff70;
 }
