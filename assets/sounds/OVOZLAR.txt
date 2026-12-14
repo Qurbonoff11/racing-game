@@ -1,0 +1,10 @@
+Shu papkaga qo'ying: music.mp3, engine.mp3, move.mp3, crash.mp3
+
+git status
+  808  git push -u origin main
+  809  git init
+  810  git add .
+  811  git commit -m "nimadir"
+  812  git branch -M main
+  813  git remote set-url origin https://github.com/Qurbonoff11/Movie-Web.git
+  814  git push -u origin main
